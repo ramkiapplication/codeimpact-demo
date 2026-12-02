@@ -1,0 +1,7 @@
+     A          R CUSAUDR
+     A            AUDNO          9S 0
+     A            CUSNO         10A
+     A            ACTION         1A
+     A            USRID         10A
+     A            AUDDT          8S 0
+     A          K AUDNO

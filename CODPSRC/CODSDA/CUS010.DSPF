@@ -1,0 +1,12 @@
+     A                                      DSPSIZ(24 80 *DS3)
+     A          R CUS010F
+     A                                  1 30'CUSTOMER MASTER'
+     A            CUSNO         10A  B  4 20
+     A            CUSNM1        40A  B  5 20
+     A            CUSNM2        40A  B  6 20
+     A            IDTYPE         2A  B  8 20
+     A            IDCTRY         2A  B  9 20
+     A            LEGALID       20A  B 10 20
+     A            CUSTYP         1A  B 12 20
+     A            CIFNO         12A  B 13 20
+     A            PRSTS          1A  B 14 20

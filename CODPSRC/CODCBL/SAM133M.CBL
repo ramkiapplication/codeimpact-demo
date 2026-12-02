@@ -1,0 +1,49 @@
+      *=============================================================
+      * PROGRAM ID  : SAM133M
+      * DESCRIPTION : CUSTOMER MAINTENANCE (ADD / CHANGE)
+      *=============================================================
+
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. SAM133M.
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT SCRN1 ASSIGN TO WORKSTATION-CUS010-SI.
+           SELECT SCRN2 ASSIGN TO WORKSTATION-CUS011-SI.
+           SELECT CUSFILE ASSIGN TO DATABASE-CUSMASP
+               ORGANIZATION IS INDEXED.
+       DATA DIVISION.
+       FILE SECTION.
+       FD CUSFILE.
+           COPY DDS-ALL-FORMATS OF CUSMASP.
+       WORKING-STORAGE SECTION.
+       01 WS-ACTION PIC X(1).
+           COPY CUSREC.
+       LINKAGE SECTION.
+       01 LS-USER PIC X(10).
+       PROCEDURE DIVISION USING LS-USER.
+       0001-MAIN-PARA.
+           PERFORM 1000-INITIALISE.
+           PERFORM 2000-SHOW-SCREEN.
+           PERFORM 3000-VALIDATE.
+           PERFORM 4000-UPDATE-FILE.
+           PERFORM 5000-WRITE-AUDIT.
+           GOBACK.
+       1000-INITIALISE.
+           MOVE SPACES TO WS-CUST-REC.
+       2000-SHOW-SCREEN.
+           EXEC SQL
+               SELECT CUSNM1, CIFNO INTO :WS-CUSNM1, :WS-CIFNO
+                 FROM CUSMASP WHERE CUSNO = :WS-CUSNO
+           END-EXEC.
+       3000-VALIDATE.
+           CALL "SAM133V" USING WS-CUST-REC
+           END-CALL.
+       4000-UPDATE-FILE.
+           EXEC SQL
+               UPDATE CUSMASP SET CUSNM1 = :WS-CUSNM1
+                 WHERE CUSNO = :WS-CUSNO
+           END-EXEC.
+       5000-WRITE-AUDIT.
+           CALL "SAM133A" USING WS-CUSNO LS-USER
+           END-CALL.

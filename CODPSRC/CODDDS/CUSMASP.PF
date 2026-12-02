@@ -1,0 +1,20 @@
+     A                                      UNIQUE
+     A          R CUSMASR
+     A            CUSNO         10A
+     A            CUSNM1        40A
+     A            CUSNM2        40A
+     A            IDTYPE         2A
+     A            IDCTRY         2A
+     A            LEGALID       20A
+     A            CUSTYP         1A
+     A            CIFNO         12A
+     A            PRSTS          1A
+     A            NATION         2A
+     A            RESCTRY        2A
+     A            BIRTHDT        8S 0
+     A            BNKRPT         1A
+     A            ALERT          1A
+     A            LITIG          1A
+     A            STFCLS         1A
+     A            DECDT          8S 0
+     A          K CUSNO

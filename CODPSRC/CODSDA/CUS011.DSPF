@@ -1,0 +1,10 @@
+     A                                      DSPSIZ(24 80 *DS3)
+     A          R CUS011F
+     A                                  1 30'CUSTOMER MASTER 2'
+     A            NATION         2A  B  4 20
+     A            RESCTRY        2A  B  5 20
+     A            BIRTHDT        8S 0B  7 20
+     A            BNKRPT         1A  B  8 20
+     A            ALERT          1A  B 10 20
+     A            LITIG          1A  B 11 20
+     A            STFCLS         1A  B 13 20
